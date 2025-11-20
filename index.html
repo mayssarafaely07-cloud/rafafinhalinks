@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Personalizado</title>
+
+    <style>
+        /*
+        * 1. Reset Básico
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /*
+        * 2. Estilo do Corpo da Página e Fundo
+        */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Fundo com gradiente suave (inspirado na imagem) */
+            background: linear-gradient(135deg, #f0e6f2 0%, #e0eafc 100%); 
+            padding: 20px;
+        }
+
+        /*
+        * 3. Estilo do Cartão de Perfil (Card)
+        */
+        .profile-card {
+            width: 100%;
+            max-width: 370px; /* Largura máxima para o design */
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 20px 30px;
+            text-align: center;
+            /* Sombra suave e longa, como na imagem */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1), 0 0 10px rgba(0, 0, 0, 0.05);
+            /* Gradiente de fundo sutil no card, como na imagem */
+            background: linear-gradient(180deg, rgba(255, 255, 255, 1) 90%, #f9f9ff 100%);
+            position: relative;
+        }
+
+        /*
+        * 4. Estilo da Foto de Perfil
+        */
+        .profile-pic-container {
+            margin-top: -80px; /* Traz a foto para fora do topo */
+            margin-bottom: 20px;
+            display: inline-block;
+            /* Círculo externo para o efeito de borda/borda suave */
+            border-radius: 50%;
+            padding: 4px; /* Espessura da borda/borda */
+            /* Gradiente de borda suave (rosa-claro/branco) */
+            background: linear-gradient(135deg, #fddde6, #ffffff); 
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            /* Borda interna branca para simular o efeito da imagem */
+            border: 4px solid #ffffff; 
+            display: block;
+        }
+
+        /*
+        * 5. Estilo das Informações do Perfil
+        */
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Estilo para a bolha "online" */
+        .status-online {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            margin-bottom: 20px;
+            background-color: #e6f7ea; /* Fundo verde muito claro */
+            border-radius: 20px;
+        }
+
+        .status-online::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: #4CAF50; /* Círculo verde */
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .location {
+            color: #888;
+            font-size: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Ícone de localização (usando um emoji ou caractere unicode) */
+        .location::before {
+            content: '📍';
+            margin-right: 8px;
+            color: #E91E63; /* Rosa/vermelho para o ícone */
+        }
+
+        .catchphrase {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            line-height: 1.4;
+            margin-bottom: 40px;
+        }
+
+        /*
+        * 6. Estilo dos Botões de Ação
+        */
+        .button-link {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Estilo do botão Privacy */
+        .btn-privacy {
+            background-color: #ffffff;
+            border: 2px solid #f2f2f2;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .btn-privacy:hover {
+            box-shadow: 0 6px 15px rgba(240, 98, 146, 0.3); /* Sombra rosa no hover */
+            border-color: #F06292;
+        }
+
+        .privacy-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            /* Cor de destaque do ícone Privacy (Laranja/Rosa) */
+            color: #FF7043; 
+        }
+
+        /* Estilo do botão VIP TELEGRAM */
+        .btn-telegram {
+            background: linear-gradient(90deg, #1C93E3, #38B0F2); /* Gradiente azul forte */
+            color: #ffffff;
+            font-size: 18px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-telegram:hover {
+            opacity: 0.9;
+            box-shadow: 0 6px 15px rgba(56, 176, 242, 0.4);
+        }
+
+        .telegram-icon {
+            margin-right: 10px;
+        }
+
+        /*
+        * 7. Estilo do Rodapé e Aviso Legal
+        */
+        .footer-legal {
+            margin-top: 20px;
+            font-size: 10px;
+            color: #aaa;
+            line-height: 1.4;
+        }
+
+        /*
+        * 8. Iconografia (para o Telegram e Privacy)
+        * Usando SVG para ícones simples, como o do Telegram (avião de papel)
+        */
+        .icon {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: middle;
+            fill: none;
+            stroke-width: 2;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Específico para o ícone do Telegram (avião de papel) */
+        .icon-telegram {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+            stroke: #ffffff;
+            stroke-width: 0; /* O preenchimento fará o avião */
+        }
+        
+        /* Específico para o ícone do Privacy (cadeado/coração) */
+        .icon-privacy {
+            /* Usaremos um 'P' estilizado e o cadeado do Privacy é bem específico, 
+               mas um 'P' e um cadeado simples podem ser simulados. 
+               Aqui, usaremos um ícone de cadeado/P simples */
+            width: 1.2em;
+            height: 1.2em;
+            /* Configurações do ícone P */
+            fill: none;
+            stroke-width: 2;
+            stroke: currentColor; /* Laranja do botão */
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+
+        <div class="profile-pic-container">
+            <img src="logo.jpg" alt="Foto de Perfil" class="profile-pic">
+        </div>
+
+        <div class="profile-name">ARQUIVO X</div>
+        
+        <div class="status-online">online</div>
+        
+        <div class="location">Na Palma da sua mão</div>
+
+        <div class="catchphrase">
+            Eu sei esvaziar suas ⚽
+            como ninguém! 🤏
+        </div>
+
+        <a href="LINK_DO_SEU_PRIVACY" class="button-link btn-privacy" target="_blank">
+            <svg class="icon icon-privacy privacy-icon" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            privacy
+        </a>
+
+        <a href="LINK_DO_SEU_TELEGRAM" class="button-link btn-telegram" target="_blank">
+            <svg class="icon icon-telegram telegram-icon" viewBox="0 0 24 24">
+                <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"></path>
+            </svg>
+            VIP TELEGRAM
+        </a>
+
+        <p class="footer-legal">
+            Todos os diretos de imagem reservados a Gabriela Fassini sob a Lei n° 9.610/98
+        </p>
+
+    </div>
+
+</body>
+</html>
